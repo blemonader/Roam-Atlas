@@ -1,0 +1,31 @@
+const $=s=>document.querySelector(s),main=$('main'),dialog=$('dialog')
+const icons={heart:'M20.8 4.7a5.6 5.6 0 0 0-8 0L12 5.5l-.8-.8a5.6 5.6 0 0 0-8 8L12 21l8.8-8.3a5.6 5.6 0 0 0 0-8Z',pin:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5',left:'m15 5-7 7 7 7',right:'m9 5 7 7-7 7',map:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17'}
+const icon=k=>'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
+$('#search').innerHTML=icon('search')+'<span>搜索目的地</span>';$('#search').ariaLabel='搜索目的地'
+$('#fav').innerHTML=icon('heart')+'我的收藏'
+let saved=new Set(JSON.parse(localStorage.roam8||'[]')),slide=0,region='全部',timer
+const route=c=>'#guide/'+c.id,order=[1,2,3,5,0,4,6,7].map(i=>cities[i]),slides=[0,1,2,3,5]
+function heart(key,label){return '<button class="heart" data-key="'+key+'" aria-label="收藏'+label+'" aria-pressed="'+saved.has(String(key))+'">'+icon('heart')+'</button>'}
+function cards(list){return '<div class="grid">'+list.map(c=>`<article><a href="${route(c)}"><div class="photo"><img src="${c.id||8}.webp" alt="${c.name}的 AI 生成示意图"></div><h3>${c.name} <i>${c.en}</i></h3><small>${icon('pin')}${c.country} · ${c.area}</small></a>${heart(c.id,c.name)}</article>`).join('')+'</div>'}
+function hero(c,detail=false){return `<section class="hero ${detail?'detail':''}" style="background-image:url(${c.id}.webp)"><div class="wrap"><div class="intro"><div class="place">${icon('pin')}${c.country}　·　${c.area}</div><h1>${c.name} <em>${c.en}</em></h1><p>${c.desc}</p>${detail?'<button class="cta" data-key="'+c.id+'" aria-pressed="'+saved.has(String(c.id))+'">'+icon('heart')+(saved.has(String(c.id))?'已收藏':'收藏攻略')+'</button>':`<a class="cta" href="${route(c)}">${icon('map')}查看攻略</a>`}</div>${detail?'':`<div class="controls"><div class="dots">${slides.map((v,i)=>`<button aria-label="展示${cities[v].name}" class="${i===slide?'on':''}" data-slide="${i}"></button>`).join('')}</div><div class="arrows"><button aria-label="上一座城市" data-slide="${(slide+4)%5}">${icon('left')}</button><button aria-label="下一座城市" data-slide="${(slide+1)%5}">${icon('right')}</button></div></div>`}</div></section>`}
+function gallery(home){let filters=['全部','亚洲','欧洲','北美洲','大洋洲'];return `<section class="wrap content"><div class="line"><h2>${home?'热门目的地':'全部目的地'}</h2><div class="filters">${filters.map(v=>`<button data-region="${v}" aria-pressed="${region===v}">${v}</button>`).join('')}</div></div>${cards(order.filter(c=>region==='全部'||c.area===region))}</section>`}
+function stops(c,d){return c.days[d][1].map(([name,text],j)=>`<div class="stop"><b>${['上午','午后','傍晚'][j]}</b><div><h3>${name}</h3><p>${text}</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.en+' '+name)}">在地图中查看</a></div>${heart([c.id,d,j].join('-'),name)}</div>`).join('')}
+function guide(c,d){return hero(c,true)+`<div class="wrap content guide"><section><h2>三日行程</h2><div class="filters">${c.days.map((day,j)=>`<a class="${j===d?'active':''}" href="${route(c)}/${j}">第${'一二三'[j]}天</a>`).join('')}</div><h3 class="day">${c.days[d][0]}</h3>${stops(c,d)}</section><aside><h2>旅行贴士</h2><p>推荐季节　${c.season}</p><p>当地货币　${c.money}</p><p>住宿区域　${c.stay}</p><p>${c.tip}</p><a href="https://${c.web}" target="_blank" rel="noopener">访问当地旅游官网</a></aside></div>`}
+function favorites(){let list=cities.filter(c=>saved.has(String(c.id))),spots=[...saved].filter(k=>k.includes('-'));return '<section class="wrap content"><h2>我的收藏</h2><p>收藏保存在当前浏览器中。</p>'+(!saved.size?'<p>还没有收藏的城市或景点。</p><a class="cta" href="#cities">浏览目的地</a>':cards(list)+spots.map(k=>{let [i,d,j]=k.split('-'),c=cities[i];return `<div class="stop"><b>${c.name}</b><a href="${route(c)}/${d}">${c.days[d][1][j][0]} · 第${+d+1}天</a>${heart(k,c.days[d][1][j][0])}</div>`}).join(''))+'</section>'}
+function render(reset=true){
+let [p,i,d]=location.hash.slice(1).split('/'),c=cities[+i];document.querySelectorAll('nav a,#fav').forEach((a,j)=>a.classList.toggle('active',['','cities','ideas','saved'][j]===(p==='guide'?'cities':p)))
+document.title=(c?.name||'世界城市旅行攻略')+' · 漫游志'
+if(p==='guide'&&c)main.innerHTML=guide(c,[0,1,2].includes(+d)?+d:0)
+else if(p==='saved')main.innerHTML=favorites()
+else if(p==='ideas'){let themes=['艺术漫游','街头美食','城市夜景','海岸风光'],t=themes[+i]||themes[0];main.innerHTML=`<section class="wrap content"><h2>旅行灵感</h2><div class="filters">${themes.map((v,j)=>`<a class="${v===t?'active':''}" href="#ideas/${j}">${v}</a>`).join('')}</div>${cards(order.filter(c=>c.theme===t||[ [1,6],[3,4,7,2],[1,0],[4] ][themes.indexOf(t)].includes(c.id)))}</section>`;document.title='旅行灵感 · 漫游志'}
+else if(p==='sources')main.innerHTML='<section class="wrap content"><h2>图片说明</h2><p>'+imageNote+'</p></section>'
+else main.innerHTML=(p?'':hero(cities[slides[slide]]))+gallery(!p)
+if(reset)scrollTo(0,0)
+}
+window.onhashchange=e=>{region='全部';render(!e.newURL.includes('#guide/')||e.oldURL.split('#')[1]?.split('/').slice(0,2).join('/')!==location.hash.slice(1).split('/').slice(0,2).join('/'))}
+main.onclick=e=>{let b=e.target.closest('button');if(!b)return;let {key,region:r,slide:s}=b.dataset
+if(s!=null){slide=+s;$('.hero').outerHTML=hero(cities[slides[slide]])}
+if(r){region=r;$('.content').outerHTML=gallery(!location.hash)}
+if(key){saved.has(key)?saved.delete(key):saved.add(key);localStorage.roam8=JSON.stringify([...saved]);render(false);$('#toast').textContent=saved.has(key)?'已加入我的收藏':'已取消收藏';clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',1600)}}
+function search(){let q=$('input').value.trim().toLowerCase();$('#results').innerHTML=cities.map(c=>{let d=c.days.findIndex(day=>JSON.stringify(day).includes(q));return [c.name,c.country,c.en,c.area].join(' ').toLowerCase().includes(q)||d>=0?`<a href="${route(c)}/${Math.max(d,0)}">${c.name}　${c.en}　${d>=0&&q?c.days[d][0]:c.country}</a>`:''}).join('')||'<p>没有匹配的攻略，试试其他城市或景点。</p>'}
+$('#search').onclick=()=>{$('input').value='';search();dialog.showModal()};$('input').oninput=search;$('#close').onclick=()=>dialog.close();$('#results').onclick=()=>dialog.close();$('input').onkeydown=e=>{if(e.key==='Enter')$('#results a')?.click()};render()
