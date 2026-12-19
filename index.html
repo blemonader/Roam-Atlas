@@ -1,3 +1,77 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>漫游志 · 世界城市旅行攻略</title><link rel="stylesheet" href="style.css"><body><header><div class="wrap bar"><a href="#" class="brand"><svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#007f73"/><path d="M8 26 31 8 23 32 18 22Z" fill="white"/><path d="M18 22 31 8 20 25" fill="#79dcca"/></svg>漫游志</a><nav><a href="#">首页</a><a href="#cities">目的地</a><a href="#ideas">旅行灵感</a></nav><div class="actions"><button id="search"></button><a href="#saved" id="fav"></a></div></div></header><main></main><footer class="wrap">漫游志　·　世界城市旅行攻略 <a href="#sources">AI 生成配图（非实拍）</a></footer>
-<dialog><div class="line"><input placeholder="搜索城市、国家或景点" aria-label="搜索"><button id="close">关闭</button></div><div id="results"></div></dialog><div id="toast" role="status"></div>
-<script src="data.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="漫游志，收藏那些人们何以出发的理由。">
+<meta name="theme-color" content="#f6f2e9">
+<title>漫游志｜线上旅行博物馆</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23203129'/%3E%3Cpath d='M6 24 L12 11 L21 19 L26 7' stroke='%23eac78a' stroke-width='2' fill='none'/%3E%3Ccircle cx='26' cy='7' r='3' fill='%23e77f59'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./data.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#galleries">跳到展厅</a>
+<header class="wrap mast">
+  <a class="logo" href="#top"><span class="mark" aria-hidden="true">✳</span><span>漫游志<small>ROAM ATLAS</small></span></a>
+  <nav aria-label="馆内导航"><a href="#galleries">展厅</a><a href="#notebook">旅册 <span id="count">0</span></a><a href="#about">关于</a></nav>
+</header>
+<main id="top" class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> 线上旅行博物馆 <span class="hair"></span> 开馆展 01</p>
+      <h1 id="hero-title">在出发<br>之前<span>。</span></h1>
+      <p class="lede">有些地方，是先听见，才想去的。</p>
+      <p class="intro">漫游志收藏的不是必去景点，而是出发的理由。一段很长的公交、一张刚摆出来的桌子、一道退潮后才出现的界线，都值得单独做一场展。</p>
+      <a class="solid" href="#exhibit/bus/1">走进第一间展厅 <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure class="hero-figure">
+      <svg viewBox="0 0 580 420" role="img" aria-labelledby="map-title">
+        <title id="map-title">一张虚构的夜行线路图，一条橙色路线穿过城市边缘</title>
+        <defs>
+          <pattern id="grid" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M29 0H0V29" fill="none" stroke="#4d6255" stroke-width="1" opacity=".45"/></pattern>
+          <pattern id="rain" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 8 8 0" stroke="#648577" opacity=".32"/></pattern>
+        </defs>
+        <path d="M0 0h580v420H0z" fill="#203129"/>
+        <path d="M0 0h580v420H0z" fill="url(#grid)"/>
+        <path d="m0 314 83-38 91 26 86-51 64 11 86-79 81 11 89-56v282H0z" fill="url(#rain)"/>
+        <g fill="none" stroke="#78917c" opacity=".44"><path d="M-20 210Q100 90 220 139T464 91l140-58"/><path d="M-20 227Q100 112 220 158T464 111l140-58"/><path d="M-20 246Q100 134 220 177T464 131l140-58"/><path d="M-20 264Q100 154 220 196T464 151l140-58"/><path d="M-20 286Q100 174 220 215T464 171l140-58"/><path d="M-20 308Q100 195 220 234T464 192l140-58"/><path d="M-20 332Q100 218 220 255T464 214l140-58"/><path d="M-20 359Q100 240 220 275T464 237l140-58"/></g>
+        <circle cx="449" cy="103" r="52" fill="#e6c280"/><circle cx="449" cy="103" r="69" fill="none" stroke="#e6c280" opacity=".55" stroke-dasharray="2 5"/>
+        <path d="M66 332h75l53-55h64l52-76h65l54-57h43l37-32" stroke="#18251d" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M66 332h75l53-55h64l52-76h65l54-57h43l37-32" stroke="#ef936c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#f4dfaf" stroke="#203129" stroke-width="2"><circle cx="66" cy="332" r="7"/><circle cx="194" cy="277" r="7"/><circle cx="310" cy="201" r="7"/><circle cx="429" cy="144" r="7"/><circle cx="509" cy="112" r="7"/></g>
+        <g fill="#e8d6a6" font-size="12" font-family="monospace" letter-spacing="2"><text x="27" y="36">ATLAS / 01</text><text x="27" y="56">FIELD NOTES</text><text x="39" y="366">START</text><text x="473" y="89">EDGE</text><text x="388" y="382">NOT TO SCALE</text></g>
+        <path d="M30 77h84M30 77v17m528 298h-84m84 0v-17" stroke="#c9b987" fill="none"/>
+      </svg>
+      <figcaption><span>开馆图版 01 · 城市边缘</span><span>概念地图，非导航</span></figcaption>
+    </figure>
+  </section>
+  <section class="galleries" id="galleries" aria-labelledby="galleries-title">
+    <div class="section-head"><div><p class="eyebrow">01 / THE GALLERIES</p><h2 id="galleries-title">三间展厅</h2></div><p>每间展厅三站，沿途可以停下来听。<br>不是路线攻略，是走进一个地方的三种方式。</p></div>
+    <div class="cards" id="cards"></div>
+    <noscript>浏览器需要启用 JavaScript 才能进入展厅及查看路线。</noscript>
+  </section>
+  <section id="exhibit" class="exhibit" aria-labelledby="exhibit-title" hidden>
+    <div class="exhibit-top"><div><p id="exhibit-label" class="eyebrow"></p><h2 id="exhibit-title" tabindex="-1"></h2><p id="exhibit-lede"></p></div><button id="save" class="outline" type="button" aria-pressed="false">存入旅册</button></div>
+    <nav id="stops" class="stops" aria-label="展厅路线"></nav>
+    <article class="stop-card" aria-labelledby="stop-title">
+      <div><p id="stop-kicker" class="eyebrow"></p><h3 id="stop-title" tabindex="-1"></h3><p id="stop-story"></p><p id="stop-prompt" class="observation"></p></div>
+      <div class="sound-block"><p class="eyebrow">听觉装置 / SOUND STUDY</p><div class="wave" aria-hidden="true"></div><button id="sound" type="button" class="outline" aria-pressed="false">播放环境声</button><p id="sound-meta">合成声景，非现场录音</p><p class="sr" id="sound-status" role="status"></p></div>
+    </article>
+    <div class="exhibit-foot"><a href="#galleries">← 返回展厅目录</a><a id="next" class="solid" href="#galleries">下一站 →</a></div>
+  </section>
+  <section id="notebook" class="notebook" aria-labelledby="notebook-title">
+    <div class="section-head"><div><p class="eyebrow">02 / FIELD NOTES</p><h2 id="notebook-title">我的旅册</h2></div><p>把让你想出门的展览留在这里。<br>只存在当前浏览器，不需要登录。</p></div>
+    <div id="saved" aria-live="polite"></div>
+  </section>
+  <section id="about" class="about" aria-labelledby="about-title">
+    <p class="eyebrow">03 / CURATOR'S NOTE</p>
+    <h2 id="about-title">一座还在开门的馆</h2>
+    <p>这里先展出三条虚构路线，用来试验声音、故事和观察怎样让人想出发。它们不指向真实公交线路，不是实地采访，也不替任何文化传承人发言。</p>
+    <p>以后，真实地方的展览应当由熟悉那里的人参与策划；想记录的故事和不愿公开的部分，都由他们先决定。</p>
+  </section>
+</main>
+<footer class="wrap footer"><a href="#top">漫游志 · 回到入口 ↑</a><span>本站配图、文案与声景为本项目自制</span></footer>
+</body>
+</html>
