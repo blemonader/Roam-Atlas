@@ -41,6 +41,10 @@ function changeSaved(id, keep) {
   renderSaved();
 }
 function renderRoute(move) {
+  if (/^#(?:guide\/[0-7](?:\/[0-2])?|cities|ideas(?:\/[0-3])?|saved|sources)$/.test(location.hash)) {
+    location.replace(new URL('./guides/' + location.hash, location.href).href);
+    return;
+  }
   const match = /^#exhibit\/([a-z]+)\/([1-3])$/.exec(location.hash);
   const e = match && byId.get(match[1]);
   stopSound();
