@@ -1,3 +1,35 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>漫游志 · 世界城市旅行攻略</title><link rel="stylesheet" href="style.css"><body><div class="wrap museum-banner"><a href="../">← 线上博物馆</a><span>八城攻略 · 三日行程</span></div><header><div class="wrap bar"><a href="#" class="brand"><svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" fill="#007f73"/><path d="M8 26 31 8 23 32 18 22Z" fill="white"/><path d="M18 22 31 8 20 25" fill="#79dcca"/></svg>漫游志</a><nav><a href="#">首页</a><a href="#cities">目的地</a><a href="#ideas">旅行灵感</a></nav><div class="actions"><button id="search"></button><a href="#saved" id="fav"></a></div></div></header><main></main><footer class="wrap">漫游志　·　世界城市旅行攻略 <span class="guide-advice">出发前请核对当地官方信息。</span> <a href="#sources">AI 生成配图（非实拍）</a></footer>
-<dialog><div class="line"><input placeholder="搜索城市、国家或景点" aria-label="搜索"><button id="close">关闭</button></div><div id="results"></div></dialog><div id="toast" role="status"></div>
-<script src="data.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f2e9">
+<meta name="description" content="漫游志的城市攻略：八座城市，各有三天可慢慢走。">
+<title>城市攻略｜漫游志</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23203129'/%3E%3Cpath d='M6 24 L12 11 L21 19 L26 7' stroke='%23eac78a' stroke-width='2' fill='none'/%3E%3Ccircle cx='26' cy='7' r='3' fill='%23e77f59'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../atlas.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#guide-main">跳到攻略内容</a>
+<header class="wrap mast">
+  <a class="logo" href="../"><span class="mark" aria-hidden="true">✳</span><span>漫游志<small>ROAM ATLAS</small></span></a>
+  <nav aria-label="漫游志主导航"><a href="../#galleries">展厅</a><a href="./" aria-current="page">城市攻略</a><a href="../#notebook">展览旅册</a><a href="../#about">关于</a></nav>
+</header>
+<div class="wrap archive-bar">
+  <nav aria-label="攻略目录"><a href="#cities" data-section="cities">城市目录</a><a href="#ideas" data-section="ideas">主题索引</a><a href="#saved" id="fav" data-section="saved">攻略收藏</a></nav>
+  <button type="button" id="search" class="outline">搜索</button>
+</div>
+<main id="guide-main" tabindex="-1"></main>
+<noscript><p class="wrap">请启用 JavaScript 查看城市攻略。</p></noscript>
+<footer class="wrap footer">
+  <a href="../">漫游志 · 线上旅行博物馆</a>
+  <span>行程仅供参考，出发前请核对当地官方信息。</span>
+  <a href="#sources">图片说明</a>
+</footer>
+<dialog aria-labelledby="search-title"><h2 id="search-title">搜索攻略</h2><div class="line"><input type="search" placeholder="城市、国家或景点" aria-label="搜索城市、国家或景点"><button type="button" id="close" class="outline">关闭</button></div><div id="results"></div></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>
