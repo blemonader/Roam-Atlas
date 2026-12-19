@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f2e9">
+<meta name="description" content="漫游志出门手记：从公交终点、清晨街市或一段河岸开始。附一个返程时间计算工具。">
+<title>出门手记｜漫游志</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23203129'/%3E%3Cpath d='M6 24 L12 11 L21 19 L26 7' stroke='%23eac78a' stroke-width='2' fill='none'/%3E%3Ccircle cx='26' cy='7' r='3' fill='%23e77f59'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../atlas.css">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./return-time.js"></script>
+</head>
+<body>
+<a class="skip" href="#field-main">跳到手记正文</a>
+<header class="wrap mast">
+  <a class="logo" href="../"><span class="mark" aria-hidden="true">✳</span><span>漫游志<small>ROAM ATLAS</small></span></a>
+  <nav aria-label="漫游志主导航"><a href="../#galleries">展厅</a><a href="../guides/">城市攻略</a><a href="./" aria-current="page">出门手记</a><a href="../#notebook">展览旅册</a><a href="../#about">关于</a></nav>
+</header>
+<main id="field-main" class="wrap" tabindex="-1">
+  <header class="field-intro">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> FIELD NOTES / 01–03</p>
+      <h1>出门手记<span>。</span></h1>
+      <p class="field-lede">不用去远方，也能走一段以前没走过的路。</p>
+      <p>展厅用虚构的故事邀请你出门。这三张手记不替你选城市，只给你一个出发方式、一件可以观察的事，以及一个结束的理由。</p>
+      <nav class="field-toc" aria-label="手记目录"><a href="#bus-edge">01 公交终点</a><a href="#morning-market">02 清晨街市</a><a href="#river-walk">03 一段河岸</a></nav>
+    </div>
+    <figure class="field-plate">
+      <svg viewBox="0 0 440 238" role="img" aria-labelledby="plate-title">
+        <title id="plate-title">示意图：公交路线到达终点，从终点另外画出一条返程备选路线。</title>
+        <rect width="440" height="238" fill="#203129"/>
+        <g stroke="#4e6759" stroke-width="1"><path d="M25 37H415M25 68H415M25 99H415M25 130H415M25 161H415M25 192H415M25 37V192M90 37V192M155 37V192M220 37V192M285 37V192M350 37V192M415 37V192"/></g>
+        <path d="M25 50h73m317 137h-73" stroke="#bfa977" fill="none"/>
+        <path d="M53 145h89l45-40h58l65-40h60" fill="none" stroke="#ef936c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M370 65v65l-47 44H205" fill="none" stroke="#efdcad" stroke-width="2" stroke-dasharray="4 8" stroke-linecap="round"/>
+        <g fill="#efdcad"><circle cx="53" cy="145" r="5"/><circle cx="188" cy="105" r="5"/><circle cx="370" cy="65" r="8"/><circle cx="205" cy="174" r="5"/></g>
+        <g fill="#efdcad" font-family="system-ui, sans-serif" font-size="14"><text x="43" y="176">上车</text><text x="348" y="47">终点</text><text x="230" y="163">备选返程</text></g>
+      </svg>
+      <figcaption>图版 02 · 终点不是回程站。线路图仅作示意。</figcaption>
+    </figure>
+  </header>
+
+  <article class="field-note" id="bus-edge" aria-labelledby="bus-title">
+    <p class="eyebrow">01 / 公交终点</p>
+    <h2 id="bus-title">坐到终点，再走一小段</h2>
+    <p class="field-summary">选一条你熟悉前半段、却从没坐到头的线。不用凑够一百站。要找的是从哪一站开始，你想象中的城市和窗外不是同一座。</p>
+    <div class="field-columns">
+      <div><h3>先定怎么回来</h3><p>在当地公交运营方的渠道核对方向、当天班次和临时调整。去程下车站不一定是返程上车站。把返程站名、上车侧和一条备选路线记好；没把握就换一条班次更稳的线。</p></div>
+      <div><h3>记三站，不是所有站</h3><p>记下最后一个熟悉的站名、第一个让你想下车的画面、终点的第一种声音。到站后只走公共道路，先确认回站方向，再决定要不要沿途停留。</p></div>
+    </div>
+    <p class="field-cross"><a href="../#exhibit/bus/1">回展厅《一百站以后》 →</a></p>
+
+    <section class="return-card" aria-labelledby="return-title">
+      <p class="eyebrow">返程卡 / RETURN TICKET</p>
+      <h3 id="return-title">到站以后，我还有多久可以走？</h3>
+      <p id="return-help">先填当天一班<strong>已核实的返程车</strong>，不必选末班。再扣掉从折返点往回走的时间和你愿意留的余量。下面是一组演示时刻，不是实时班次；只算同一天。</p>
+      <div id="return-widget" hidden>
+        <form id="return-form" aria-describedby="return-help">
+          <div class="return-fields">
+            <label>预计到达终点 <input name="arrive" type="time" value="15:20" required></label>
+            <label>选定返程发车 <input name="departure" type="time" value="17:10" required></label>
+            <label>折返点走回车站（分钟） <input name="walk" type="number" value="15" min="0" max="180" step="1" required></label>
+            <label>到站后预留（分钟） <input name="buffer" type="number" value="20" min="0" max="180" step="1" required></label>
+          </div>
+          <button class="solid" type="submit">算折返时间</button>
+        </form>
+        <p id="return-result" role="status"></p>
+      </div>
+      <p class="field-small">手算也可以：计划发车时刻减去回站步行和预留时间，就是最晚开始折返的时刻。还要确认折返点走回的是正确的上车站；工具不查班次，不发送输入。</p>
+    </section>
+  </article>
+
+  <article class="field-note" id="morning-market" aria-labelledby="market-title">
+    <p class="eyebrow">02 / 清晨街市</p>
+    <h2 id="market-title">看一条街怎样开门</h2>
+    <p class="field-summary">在一条你白天去过的街上，挑一处不挡路的公共位置。比平时早一点到，看看这条街最先开始运转的不是招牌，而是什么。</p>
+    <div class="field-columns">
+      <div><h3>在同一处看两遍</h3><p>给自己留二十到三十分钟。到的时候记一件还没摆出来的东西，离开前再看一次。中间不用逛完一条街：装卸、开门和结伴经过的人，能告诉你不同的时间。</p></div>
+      <div><h3>留下一张不拍人的手记</h3><p>记下最先听到的三种声音，按先后排起来。站在不妨碍装卸和通行的公共位置。若想拍摊主、录对话或把故事放上网，先征得本人同意。</p></div>
+    </div>
+    <p class="field-cross"><a href="../#exhibit/market/1">回展厅《天亮前的桌子》 →</a></p>
+  </article>
+
+  <article class="field-note" id="river-walk" aria-labelledby="river-title">
+    <p class="eyebrow">03 / 一段河岸</p>
+    <h2 id="river-title">沿水走，把桥当成句号</h2>
+    <p class="field-summary">从一段开放的滨水步道出发，选一座能从公共步道走到的桥作折返点。不是为了找最美角度，而是看看同一段水面对两边的人意味着什么。</p>
+    <div class="field-columns">
+      <div><h3>沿一个光线变化走</h3><p>挑一个有日光的短时间段。起点记一处倒影，折返前再看一次；如果天阴，就记下哪一段路的风声和脚步声变了。只走开放步道，不下水、不翻护栏。</p></div>
+      <div><h3>给路线留一个句号</h3><p>出门前看天气和封闭公告；遇到涨水、封路或照明不足，原路折返。回家写两行：去的时候你注意到什么，回来的时候你多看见了什么。</p></div>
+    </div>
+    <p class="field-cross"><a href="../#exhibit/tide/1">回展厅《退潮的另一边》 →</a></p>
+  </article>
+</main>
+<footer class="wrap footer"><a href="../">漫游志 · 线上旅行博物馆</a><span>三张出门手记，不是一张必须走完的清单。</span><a href="../guides/">去看城市攻略 →</a></footer>
+</body>
+</html>
